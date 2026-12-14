@@ -1,15 +1,226 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Magic Code - um jogo educativo controlado por comandos CodeScript.">
     <link rel="stylesheet" href="./public/css/index.css">
-
     <title>Magic Code</title>
 </head>
 <body>
-    <h1>oi Como posso te ajudar.</h1>
-    
+    <main class="conteudo">
+        <section class="painel painel--jogo" aria-labelledby="tituloJogo">
+            <div class="barra-jogo">
+                <h1 id="tituloJogo">Fire-Wizard</h1>
+                <label class="seletor-personagem__rotulo" for="seletorPersonagem">
+                    Personagem
+                    <select id="seletorPersonagem" class="seletor-personagem">
+                        <option value="fireWizard">Fire-Wizard</option>
+                        <option value="wandererMagican">Wanderer-Magican</option>
+                    </select>
+                </label>
+                <strong id="estadoPersonagem" class="estado-jogo">Pronto</strong>
+            </div>
+
+            <div
+                id="cenarioJogo"
+                class="cenario"
+                aria-label="Cenário do Magic Code"
+                aria-busy="false"
+            >
+                <div class="cenario__estrelas" aria-hidden="true"></div>
+                <div class="cenario__montanhas" aria-hidden="true"></div>
+                <div class="cenario__chao" aria-hidden="true"></div>
+
+                <div id="personagem" class="personagem">
+                    <div
+                        id="spritePersonagem"
+                        class="personagem__sprite"
+                        role="img"
+                        aria-label="Fire-Wizard"
+                    ></div>
+                </div>
+
+                <div
+                    id="mensagemCenario"
+                    class="cenario__mensagem"
+                    aria-live="polite"
+                ></div>
+
+                <div
+                    id="projetilPersonagem"
+                    class="projetil-personagem"
+                    aria-hidden="true"
+                ></div>
+            </div>
+        </section>
+
+        <section class="painel painel--codigo" aria-labelledby="tituloEditor">
+            <h2 id="tituloEditor">CodeScript</h2>
+            <label class="editor__rotulo" for="editorCodeScript">
+                Comandos
+            </label>
+            <textarea
+                id="editorCodeScript"
+                class="editor"
+                spellcheck="false"
+                autocapitalize="off"
+                autocomplete="off"
+            >andar()
+atacar()
+repetir(2) {
+  atacar()
+}</textarea>
+
+            <div class="controles">
+                <button
+                    id="botaoExecutar"
+                    class="botao botao--principal"
+                    type="button"
+                >
+                    Executar
+                </button>
+                <button
+                    id="botaoLimpar"
+                    class="botao botao--secundario"
+                    type="button"
+                >
+                    Limpar
+                </button>
+            </div>
+
+            <section
+                class="lista-comandos"
+                aria-labelledby="tituloListaComandos"
+            >
+                <h3 id="tituloListaComandos">Comandos disponíveis</h3>
+                <p class="lista-comandos__introducao">
+                    Use os exemplos no editor. Alguns comandos dependem do personagem escolhido.
+                </p>
+                <ul class="lista-comandos__lista">
+                    <li class="lista-comandos__item">
+                        <div class="lista-comandos__cabecalho">
+                            <code class="lista-comandos__nome">atacar()</code>
+                            <code class="lista-comandos__exemplo">atacar()</code>
+                        </div>
+                        <p>Executa o ataque básico do personagem.</p>
+                    </li>
+                    <li class="lista-comandos__item">
+                        <div class="lista-comandos__cabecalho">
+                            <code class="lista-comandos__nome">atacarForte()</code>
+                            <code class="lista-comandos__exemplo">atacarForte()</code>
+                        </div>
+                        <p>Executa o ataque forte do personagem.</p>
+                    </li>
+                    <li class="lista-comandos__item">
+                        <div class="lista-comandos__cabecalho">
+                            <code class="lista-comandos__nome">andar()</code>
+                            <code class="lista-comandos__exemplo">andar()</code>
+                        </div>
+                        <p>Move o cenário enquanto o personagem anda.</p>
+                    </li>
+                    <li class="lista-comandos__item">
+                        <div class="lista-comandos__cabecalho">
+                            <code class="lista-comandos__nome">correr()</code>
+                            <code class="lista-comandos__exemplo">correr()</code>
+                        </div>
+                        <p>Move o cenário mais rapidamente enquanto o personagem corre.</p>
+                    </li>
+                    <li class="lista-comandos__item">
+                        <div class="lista-comandos__cabecalho">
+                            <code class="lista-comandos__nome">carregar()</code>
+                            <code class="lista-comandos__exemplo">carregar()</code>
+                        </div>
+                        <p>Realiza a carga ou lança o projétil de carga.</p>
+                    </li>
+                    <li class="lista-comandos__item">
+                        <div class="lista-comandos__cabecalho">
+                            <code class="lista-comandos__nome">carregarForte()</code>
+                            <code class="lista-comandos__exemplo">carregarForte()</code>
+                        </div>
+                        <p>Executa a carga forte do Wanderer-Magican.</p>
+                    </li>
+                    <li class="lista-comandos__item">
+                        <div class="lista-comandos__cabecalho">
+                            <code class="lista-comandos__nome">bolaDeFogo()</code>
+                            <code class="lista-comandos__exemplo">bolaDeFogo()</code>
+                        </div>
+                        <p>Lança uma bola de fogo do Fire-Wizard.</p>
+                    </li>
+                    <li class="lista-comandos__item">
+                        <div class="lista-comandos__cabecalho">
+                            <code class="lista-comandos__nome">jatoDeChamas()</code>
+                            <code class="lista-comandos__exemplo">jatoDeChamas()</code>
+                        </div>
+                        <p>Executa o jato de chamas do Fire-Wizard.</p>
+                    </li>
+                    <li class="lista-comandos__item">
+                        <div class="lista-comandos__cabecalho">
+                            <code class="lista-comandos__nome">lancarFlecha()</code>
+                            <code class="lista-comandos__exemplo">lancarFlecha()</code>
+                        </div>
+                        <p>Lança uma flecha mágica do Wanderer-Magican.</p>
+                    </li>
+                    <li class="lista-comandos__item">
+                        <div class="lista-comandos__cabecalho">
+                            <code class="lista-comandos__nome">lancarEsfera()</code>
+                            <code class="lista-comandos__exemplo">lancarEsfera()</code>
+                        </div>
+                        <p>Lança uma esfera mágica do Wanderer-Magican.</p>
+                    </li>
+                    <li class="lista-comandos__item">
+                        <div class="lista-comandos__cabecalho">
+                            <code class="lista-comandos__nome">pular()</code>
+                            <code class="lista-comandos__exemplo">pular()</code>
+                        </div>
+                        <p>Executa a animação de salto do personagem.</p>
+                    </li>
+                    <li class="lista-comandos__item">
+                        <div class="lista-comandos__cabecalho">
+                            <code class="lista-comandos__nome">machucar()</code>
+                            <code class="lista-comandos__exemplo">machucar()</code>
+                        </div>
+                        <p>Mostra a animação de dano do personagem.</p>
+                    </li>
+                    <li class="lista-comandos__item">
+                        <div class="lista-comandos__cabecalho">
+                            <code class="lista-comandos__nome">morrer()</code>
+                            <code class="lista-comandos__exemplo">morrer()</code>
+                        </div>
+                        <p>Executa a animação de morte do personagem.</p>
+                    </li>
+                    <li class="lista-comandos__item">
+                        <div class="lista-comandos__cabecalho">
+                            <code class="lista-comandos__nome">parar()</code>
+                            <code class="lista-comandos__exemplo">parar()</code>
+                        </div>
+                        <p>Volta o personagem ao estado normal.</p>
+                    </li>
+                    <li class="lista-comandos__item">
+                        <div class="lista-comandos__cabecalho">
+                            <code class="lista-comandos__nome">repetir(vezes)</code>
+                            <code class="lista-comandos__exemplo">repetir(2) {
+  atacar()
+}</code>
+                        </div>
+                        <p>Repete um comando ou bloco entre 1 e 10 vezes.</p>
+                    </li>
+                </ul>
+            </section>
+        </section>
+
+        <section class="painel painel--saida" aria-labelledby="tituloSaida">
+            <h2 id="tituloSaida">Saída</h2>
+            <div
+                id="saidaCodigo"
+                class="saida__conteudo"
+                role="log"
+                aria-live="polite"
+            ></div>
+        </section>
+    </main>
+
+    <script src="./public/js/CodeScript.js"></script>
     <script src="./public/js/index.js"></script>
 </body>
 </html>

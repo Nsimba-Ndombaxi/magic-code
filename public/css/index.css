@@ -1,0 +1,583 @@
+@font-face {
+    font-family: "MagicCodeBitcount";
+    src: url("../font/Bitcount_Prop_Single/BitcountPropSingle-VariableFont_CRSV,ELSH,ELXP,slnt,wght.ttf")
+        format("truetype");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+:root {
+    color-scheme: dark;
+    --cor-fundo: #090914;
+    --cor-painel: rgba(18, 18, 32, 0.94);
+    --cor-borda: rgba(168, 170, 196, 0.22);
+    --cor-texto: #f7f4ff;
+    --cor-texto-suave: #b9b5c9;
+    --cor-destaque: #ff8a38;
+    --cor-destaque-suave: #ffb067;
+    --cor-sucesso: #66e2a5;
+    --cor-erro: #ff6b7d;
+    --cor-comando: #78b7ff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-width: 320px;
+    background: var(--cor-fundo);
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    color: var(--cor-texto);
+    background:
+        radial-gradient(circle at 15% 10%, rgba(74, 61, 143, 0.24), transparent 32%),
+        radial-gradient(circle at 85% 20%, rgba(180, 56, 47, 0.15), transparent 28%),
+        linear-gradient(145deg, #090914 0%, #121121 58%, #090914 100%);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled,
+textarea:disabled,
+select:disabled {
+    cursor: wait;
+    opacity: 0.58;
+}
+
+.conteudo {
+    width: min(1380px, 100%);
+    margin: 0 auto;
+    padding: 32px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(320px, 0.8fr);
+    grid-template-areas:
+        "jogo codigo"
+        "saida saida";
+    gap: 24px;
+    align-items: start;
+}
+
+.painel {
+    min-width: 0;
+    padding: 20px;
+    overflow: hidden;
+    border: 1px solid var(--cor-borda);
+    border-radius: 22px;
+    background: var(--cor-painel);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+    backdrop-filter: blur(18px);
+}
+
+.painel--jogo {
+    grid-area: jogo;
+}
+
+.painel--codigo {
+    grid-area: codigo;
+}
+
+.painel--saida {
+    grid-area: saida;
+}
+
+.painel h1,
+.painel h2 {
+    margin: 0;
+    font-family: "MagicCodeBitcount", monospace;
+    font-weight: 700;
+}
+
+.painel h1 {
+    font-size: clamp(1.45rem, 3vw, 2.1rem);
+}
+
+.painel h2 {
+    margin-bottom: 16px;
+    font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+}
+
+.barra-jogo {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.seletor-personagem__rotulo {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    color: var(--cor-texto-suave);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.seletor-personagem {
+    min-height: 42px;
+    padding: 8px 34px 8px 12px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 11px;
+    outline: none;
+    color: var(--cor-texto);
+    background: #171725;
+}
+
+.seletor-personagem:focus-visible {
+    border-color: rgba(255, 138, 56, 0.72);
+    box-shadow: 0 0 0 3px rgba(255, 138, 56, 0.12);
+}
+
+.estado-jogo {
+    padding: 8px 12px;
+    border: 1px solid rgba(102, 226, 165, 0.22);
+    border-radius: 12px;
+    color: var(--cor-sucesso);
+    background: rgba(102, 226, 165, 0.08);
+    font-size: 0.86rem;
+}
+
+.cenario {
+    position: relative;
+    min-height: 460px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 18px;
+    background-image:
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.18), rgba(112, 142, 151, 0.08)),
+        radial-gradient(circle at 50% 12%, rgba(255, 190, 112, 0.18), transparent 30%),
+        linear-gradient(180deg, rgba(217, 241, 245, 0.18), rgba(191, 210, 202, 0.12)),
+        url("../img/WhatsApp Image 2026-12-14 at 14.03.36.jpeg");
+    background-position:
+        center,
+        center,
+        center,
+        var(--deslocamento-cenario, 0px) center;
+    background-size:
+        cover,
+        cover,
+        cover,
+        auto 100%;
+    background-repeat:
+        no-repeat,
+        no-repeat,
+        no-repeat,
+        repeat-x;
+    isolation: isolate;
+}
+
+.cenario__estrelas {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -240px;
+    z-index: -4;
+    width: calc(100% + 480px);
+    opacity: 0.28;
+    background-image:
+        radial-gradient(circle at 12% 22%, #fff 0 1px, transparent 2px),
+        radial-gradient(circle at 36% 13%, #fff4df 0 1px, transparent 2px),
+        radial-gradient(circle at 73% 28%, #fff 0 1px, transparent 2px),
+        radial-gradient(circle at 88% 10%, #fff4df 0 1px, transparent 2px);
+    background-size: 220px 180px, 270px 210px, 190px 240px, 300px 200px;
+    transform: translate3d(var(--deslocamento-cenario, 0), 0, 0);
+    will-change: transform;
+}
+
+.cenario__montanhas {
+    position: absolute;
+    bottom: 20%;
+    left: -240px;
+    z-index: -3;
+    width: calc(100% + 480px);
+    height: 50%;
+    opacity: 0.74;
+    background:
+        linear-gradient(138deg, transparent 0 15%, #93aaa8 16% 38%, transparent 39%),
+        linear-gradient(43deg, transparent 0 13%, #789599 14% 43%, transparent 44%),
+        linear-gradient(135deg, transparent 0 22%, #648087 23% 52%, transparent 53%);
+    background-size: 54% 100%, 58% 96%, 64% 88%;
+    background-position: left bottom, 43% bottom, right bottom;
+    background-repeat: no-repeat;
+    clip-path: polygon(0 45%, 12% 18%, 22% 38%, 35% 5%, 47% 42%, 58% 15%, 70% 44%, 83% 8%, 100% 40%, 100% 100%, 0 100%);
+    transform: translate3d(var(--deslocamento-cenario, 0), 0, 0);
+    will-change: transform;
+}
+
+.cenario__chao {
+    position: absolute;
+    bottom: 0;
+    left: -240px;
+    z-index: -2;
+    width: calc(100% + 480px);
+    height: 27%;
+    border-top: 1px solid rgba(56, 75, 72, 0.16);
+    background:
+        linear-gradient(175deg, rgba(255, 255, 255, 0.24), transparent 24%),
+        repeating-linear-gradient(90deg, transparent 0 58px, rgba(72, 88, 87, 0.07) 59px 60px),
+        linear-gradient(180deg, #aebbb1 0%, #6e807b 100%);
+    transform: translate3d(var(--deslocamento-cenario, 0), 0, 0);
+    will-change: transform;
+}
+
+.personagem {
+    position: absolute;
+    bottom: 10%;
+    left: 12%;
+    z-index: 3;
+    width: 148px;
+    height: 148px;
+}
+
+.personagem__sprite {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 128px;
+    height: 128px;
+    background-image: url("../sprite/Fire-Wizard/Idle.png");
+    background-repeat: no-repeat;
+    background-position: 0 0;
+    background-size: 896px 128px;
+    image-rendering: pixelated;
+    transform-origin: left bottom;
+}
+
+.projetil-personagem {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 4;
+    width: 128px;
+    height: 128px;
+    opacity: 0;
+    pointer-events: none;
+    background-image: url("../sprite/Fire-Wizard/Fireball.png");
+    background-repeat: no-repeat;
+    background-position: -640px 0;
+    background-size: 1024px 128px;
+    clip-path: inset(24% 0 18% 55%);
+    image-rendering: pixelated;
+    transform: translateX(var(--deslocamento-projetil, 0px));
+    transform-origin: left center;
+    will-change: transform, opacity;
+}
+
+.cenario__mensagem {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    z-index: 5;
+    max-width: calc(100% - 36px);
+    padding: 9px 14px;
+    border: 1px solid rgba(255, 176, 103, 0.24);
+    border-radius: 999px;
+    color: #fff6eb;
+    background: rgba(15, 13, 27, 0.82);
+    font-size: 0.82rem;
+    opacity: 0;
+    transform: translate(-50%, -8px);
+    transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.cenario__mensagem--visivel {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.editor__rotulo {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--cor-texto-suave);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.editor {
+    display: block;
+    width: 100%;
+    min-height: 230px;
+    resize: vertical;
+    padding: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 14px;
+    outline: none;
+    color: #f8f5ff;
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+        #0b0b14;
+    background-size: 100% 24px;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 0.94rem;
+    line-height: 24px;
+    tab-size: 2;
+}
+
+.editor:focus {
+    border-color: rgba(255, 138, 56, 0.72);
+    box-shadow: 0 0 0 3px rgba(255, 138, 56, 0.12);
+}
+
+.controles {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.botao {
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-weight: 800;
+    transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+
+.botao:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.botao:focus-visible {
+    outline: 3px solid rgba(120, 183, 255, 0.46);
+    outline-offset: 2px;
+}
+
+.botao--principal {
+    border: 1px solid #ff9a55;
+    color: #21130c;
+    background: linear-gradient(135deg, #ffb067, #ff7d32);
+}
+
+.botao--secundario {
+    border: 1px solid var(--cor-borda);
+    color: var(--cor-texto);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.lista-comandos {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--cor-borda);
+}
+
+.lista-comandos h3 {
+    margin: 0;
+    font-family: "MagicCodeBitcount", monospace;
+    font-size: 1.05rem;
+}
+
+.lista-comandos__introducao {
+    margin: 6px 0 12px;
+    color: var(--cor-texto-suave);
+    font-size: 0.76rem;
+    line-height: 1.45;
+}
+
+.lista-comandos__lista {
+    max-height: 390px;
+    margin: 0;
+    padding: 0 4px 0 0;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.lista-comandos__item {
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.lista-comandos__item + .lista-comandos__item {
+    margin-top: 8px;
+}
+
+.lista-comandos__cabecalho {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+    align-items: start;
+}
+
+.lista-comandos__nome,
+.lista-comandos__exemplo {
+    padding: 4px 6px;
+    border-radius: 6px;
+    overflow-wrap: anywhere;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 0.75rem;
+}
+
+.lista-comandos__nome {
+    color: #ffd8b7;
+    background: rgba(255, 138, 56, 0.1);
+}
+
+.lista-comandos__exemplo {
+    color: #dcecff;
+    background: #080811;
+    white-space: pre-wrap;
+}
+
+.lista-comandos__item p {
+    margin: 7px 0 0;
+    color: var(--cor-texto-suave);
+    font-size: 0.76rem;
+    line-height: 1.45;
+}
+
+.saida__conteudo {
+    min-height: 170px;
+    max-height: 270px;
+    overflow: auto;
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 14px;
+    background: #080811;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 0.78rem;
+    line-height: 1.5;
+}
+
+.saida__linha {
+    padding: 7px 9px;
+    border-left: 3px solid rgba(255, 255, 255, 0.18);
+    border-radius: 7px;
+    color: var(--cor-texto-suave);
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.saida__linha + .saida__linha {
+    margin-top: 7px;
+}
+
+.saida__linha--info {
+    border-left-color: var(--cor-texto-suave);
+}
+
+.saida__linha--comando {
+    border-left-color: var(--cor-comando);
+    color: #dcecff;
+}
+
+.saida__linha--sucesso {
+    border-left-color: var(--cor-sucesso);
+    color: #cff9e6;
+}
+
+.saida__linha--erro {
+    border-left-color: var(--cor-erro);
+    color: #ffd6dc;
+}
+
+@media (max-width: 980px) {
+    .conteudo {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "jogo"
+            "codigo"
+            "saida";
+    }
+
+    .cenario {
+        min-height: 440px;
+    }
+
+    .lista-comandos__lista {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        max-height: 420px;
+    }
+
+    .lista-comandos__item + .lista-comandos__item {
+        margin-top: 0;
+    }
+}
+
+@media (max-width: 640px) {
+    .conteudo {
+        padding: 14px;
+        gap: 14px;
+    }
+
+    .painel {
+        padding: 14px;
+        border-radius: 17px;
+    }
+
+    .barra-jogo {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .seletor-personagem__rotulo {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .seletor-personagem {
+        width: 100%;
+    }
+
+    .cenario {
+        min-height: 330px;
+    }
+
+    .personagem {
+        bottom: 8%;
+        left: 8%;
+    }
+
+    .controles {
+        grid-template-columns: 1fr;
+    }
+
+    .botao {
+        width: 100%;
+    }
+
+    .editor {
+        min-height: 210px;
+    }
+
+    .lista-comandos__lista {
+        display: block;
+        max-height: 360px;
+    }
+
+    .lista-comandos__item + .lista-comandos__item {
+        margin-top: 8px;
+    }
+
+    .saida__conteudo {
+        min-height: 150px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto;
+        transition-duration: 0.01ms;
+    }
+}
