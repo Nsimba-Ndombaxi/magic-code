@@ -1,1 +1,4 @@
-./skill/
+./skill
+.env
+.env.*
+!.env.example
